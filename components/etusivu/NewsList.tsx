@@ -10,6 +10,7 @@ export default function NewsList({ news, frontpage }: { news: any[], frontpage?:
         <h1 className="flex text-2xl md:text-4xl md:justify-start justify-center">DIIVALANDIASSA TAPAHTUU</h1>
        {news
         .filter(story => !frontpage || story.etusivulle)
+        .slice(0, frontpage ? 5 : news.length)
         .map(story => (
             story.slug?.current ? (
             <Link key={story._id} href={`/ajankohtaista/${story.slug.current}`}>
