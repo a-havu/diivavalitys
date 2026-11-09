@@ -62,7 +62,7 @@ return(
     </div>
   <div className="md:flex-1 mt-3 mb-4">
     <News
-    frontpage={false}
+    frontpage={true}
     />
     </div>
     </div>
