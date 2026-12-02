@@ -12,7 +12,7 @@ type Event = {
 
 export default async function Calendar({frontpage}: { frontpage?: boolean }) {
     const events: Event[] = await client.fetch(
-    `*[_type == "event"] | order(date asc) {
+    `*[_type == "event" && date >= now()] | order(date asc) {
         _id,
         name,
         date,
